@@ -25,11 +25,11 @@ export function Steps() {
             {steps.items.map((step, i) => {
               const Icon = icons[i];
               return (
-                <li key={step.title} className="flex gap-5 lg:flex-col">
-                  <span ref={refs[i]} className="grid size-18 shrink-0 place-items-center rounded-full bg-white">
-                    <Icon aria-hidden className="size-8" strokeWidth={2} />
+                <li key={step.title} className="flex gap-[20px] lg:flex-col">
+                  <span ref={refs[i]} className="grid size-[72px] shrink-0 place-items-center rounded-full bg-white">
+                    <Icon aria-hidden className="size-[32px]" strokeWidth={2} />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-item">
                       {i + 1}. {step.title}
                     </h3>

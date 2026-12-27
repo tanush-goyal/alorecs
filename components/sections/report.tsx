@@ -29,7 +29,7 @@ export function Report() {
                 <dd>{money(row.amount)}</dd>
               </div>
             ))}
-            <div className="mt-4 flex items-baseline justify-between gap-4 rounded-[10px] bg-yellow px-4 py-3 font-semibold">
+            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-4 rounded-[10px] bg-yellow px-4 py-3 font-semibold">
               <dt>{report.totalLabel}</dt>
               <dd className="text-[1.75rem] leading-tight">
                 <NumberTicker value={total} format={money} />

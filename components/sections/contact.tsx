@@ -5,7 +5,7 @@ import { EnquiryForm } from "./enquiry-form";
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="band bg-sky !pb-0">
-      <div className="wrap grid gap-x-18 gap-y-8 lg:grid-cols-[1fr_minmax(0,560px)] lg:grid-rows-[auto_1fr]">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-18 gap-y-8 lg:grid-cols-[1fr_minmax(0,560px)] lg:grid-rows-[auto_1fr]">
         <div>
           <h2 id="contact-heading" className="text-section">
             {contact.heading}

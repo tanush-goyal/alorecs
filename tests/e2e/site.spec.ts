@@ -127,3 +127,75 @@ test("the count-up finishes on $4,200", async ({ page }) => {
   await page.waitForTimeout(1300);
   await expect(total).toHaveText("$4,200");
 });
+
+test("the form still sends when scripts don't run", async ({ browser, baseURL }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  let posted = "";
+  await page.route(ENDPOINT, (route) => {
+    posted = `${route.request().method()} ${route.request().postData()}`;
+    return route.fulfill({ body: "ok" });
+  });
+  await page.goto(baseURL!);
+  await send(page).press("Enter");
+  expect(posted).toBe(""); // the browser asks for the missing fields
+  await fill(page);
+  await send(page).press("Enter");
+  await expect(page).toHaveURL(ENDPOINT);
+  expect(posted).toContain("POST");
+  expect(posted).toContain("email=sam%40example.com");
+});
+
+test("a failed send can be tried again straight from the keyboard", async ({ page }) => {
+  let tries = 0;
+  await page.route(ENDPOINT, (route) => {
+    if (route.request().method() === "POST") tries++;
+    return route.fulfill({ status: 500, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" } });
+  });
+  await fill(page);
+  await send(page).press("Enter");
+  await expect(page.getByText(contact.failed)).toBeVisible();
+  await expect(send(page)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => tries).toBe(2);
+});
+
+for (const size of [130, 150, 200]) {
+  test(`fits a phone with text enlarged to ${size}%`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.addStyleTag({ content: `html{font-size:${size}%}` });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    await expect(page.getByRole("button", { name: "Open menu" })).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test("a message that's too long says so instead of being cut", async ({ page }) => {
+  await fill(page);
+  await page.getByLabel(contact.labels.message).fill("a".repeat(2001));
+  await send(page).click();
+  await expect(page.getByText(contact.errors.messageTooLong)).toBeVisible();
+  await expect(page.getByLabel(contact.labels.message)).toHaveValue("a".repeat(2001));
+});
+
+test("the footer shows the visitor's current year", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2031-06-01"));
+  await page.reload();
+  await expect(page.locator("footer")).toContainText("© 2031");
+});
+
+for (const width of [390, 1280]) {
+  test(`menu jumps line up under the header at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.locator("footer").getByRole("link", { name: menu[2].label }).click();
+    await expect
+      .poll(() => page.evaluate(() => document.querySelector("#questions")!.getBoundingClientRect().top - document.querySelector("header")!.getBoundingClientRect().bottom))
+      .toBeLessThanOrEqual(0);
+  });
+}
+
+test("reduced motion shows finished states", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await expect(page.locator("dd").last().locator("[aria-hidden]")).toHaveText("$4,200");
+});

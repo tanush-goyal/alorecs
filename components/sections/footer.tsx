@@ -1,3 +1,4 @@
+import { Year } from "@/components/ui/year";
 import { cta, footer, menu, site } from "@/lib/content";
 
 export function Footer() {
@@ -22,7 +23,7 @@ export function Footer() {
           </nav>
         </div>
         <p className="mt-10 text-note">
-          © {new Date().getFullYear()} {site.name}
+          © <Year built={new Date().getFullYear()} /> {site.name}
         </p>
       </div>
     </footer>

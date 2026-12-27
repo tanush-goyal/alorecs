@@ -6,7 +6,9 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contact } from "@/lib/content";
-import { MESSAGE_LIMIT, sendEnquiry, validateEnquiry, type Enquiry, type EnquiryErrors, type SendResult } from "@/lib/enquiry";
+import { sendEnquiry, validateEnquiry, type Enquiry, type EnquiryErrors, type SendResult } from "@/lib/enquiry";
+
+const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 
 type Key = keyof Enquiry;
 const empty: Enquiry = { name: "", email: "", business: "", phone: "", message: "" };
@@ -26,6 +28,11 @@ export function EnquiryForm() {
   const form = useRef<HTMLFormElement>(null);
   const thanks = useRef<HTMLHeadingElement>(null);
 
+  // Our own messages take over from the browser's once scripts are running.
+  useEffect(() => {
+    if (form.current) form.current.noValidate = true;
+  }, []);
+
   useEffect(() => {
     if (state === "sent") thanks.current?.focus();
   }, [state]);
@@ -44,7 +51,7 @@ export function EnquiryForm() {
     busy.current = true;
     setState("sending");
     const trap = String(new FormData(event.currentTarget).get("_gotcha") ?? "");
-    setState(await sendEnquiry(values, trap, process.env.NEXT_PUBLIC_FORM_ENDPOINT));
+    setState(await sendEnquiry(values, trap, ENDPOINT));
     busy.current = false;
   }
 
@@ -57,7 +64,7 @@ export function EnquiryForm() {
       setValues((v) => ({ ...v, [key]: value }));
       setErrors((e) => ({ ...e, [key]: undefined }));
     },
-    "aria-required": key !== "phone",
+    required: key !== "phone",
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `enquiry-${key}-error` : undefined,
   });
@@ -75,7 +82,13 @@ export function EnquiryForm() {
   }
 
   return (
-    <form ref={form} onSubmit={submit} noValidate className="grid gap-5 rounded-[20px] bg-white p-6 sm:grid-cols-2 sm:p-8">
+    <form
+      ref={form}
+      method="post"
+      action={ENDPOINT}
+      onSubmit={submit}
+      className="grid gap-5 rounded-[20px] bg-white p-6 sm:grid-cols-2 sm:p-8"
+    >
       {inputs.map(({ key, type, autoComplete }) => (
         <Field key={key}>
           <FieldLabel htmlFor={`enquiry-${key}`}>{contact.labels[key]}</FieldLabel>
@@ -85,7 +98,7 @@ export function EnquiryForm() {
       ))}
       <Field className="sm:col-span-2">
         <FieldLabel htmlFor="enquiry-message">{contact.labels.message}</FieldLabel>
-        <Textarea maxLength={MESSAGE_LIMIT} {...bind("message")} />
+        <Textarea {...bind("message")} />
         {error("message")}
       </Field>
       <div aria-hidden="true" className="absolute -left-[9999px]">
@@ -96,9 +109,20 @@ export function EnquiryForm() {
       </div>
       <p className="text-label text-soft-plum sm:col-span-2">{contact.note}</p>
       <div className="flex flex-col items-start gap-4 sm:col-span-2">
-        <Button type="submit" disabled={state === "sending"}>
+        {/* With no address, only our script may handle the press: the browser has nowhere to send it.
+            aria-disabled keeps keyboard focus on the button while sending. */}
+        <Button
+          type={ENDPOINT ? "submit" : "button"}
+          onClick={ENDPOINT ? undefined : () => form.current?.requestSubmit()}
+          aria-disabled={state === "sending"}
+        >
           {state === "sending" ? contact.sending : contact.send}
         </Button>
+        {!ENDPOINT && (
+          <noscript>
+            <p className="text-dark-red">{contact.notConnected}</p>
+          </noscript>
+        )}
         <div role="alert" className="text-dark-red empty:hidden">
           {state === "failed" && contact.failed}
           {state === "not-connected" && contact.notConnected}

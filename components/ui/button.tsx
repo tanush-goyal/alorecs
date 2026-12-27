@@ -4,14 +4,14 @@ import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 shrink-0 items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 disabled:cursor-default",
+  "inline-flex min-h-11 items-center justify-center rounded-full text-center font-semibold transition-colors duration-200",
   {
     variants: {
       variant: {
-        red: "bg-red text-white hover:bg-dark-red disabled:bg-dark-red",
+        red: "bg-red text-white hover:bg-dark-red aria-disabled:bg-dark-red",
         plum: "bg-plum text-white hover:bg-white hover:text-plum",
       },
-      size: { default: "px-7.5 py-4 text-button", menu: "px-5 py-3 text-label" },
+      size: { default: "px-[30px] py-4 text-button", menu: "px-5 py-3 text-label" },
     },
     defaultVariants: { variant: "red", size: "default" },
   },

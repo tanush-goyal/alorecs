@@ -44,7 +44,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    /* Just under the header's height, so no strip of the last section shows. */
+    scroll-padding-top: 4.375rem;
+    @variant lg {
+      scroll-padding-top: 4.8rem;
+    }
   }
   body {
     @apply bg-sky font-sans text-body text-plum;
