@@ -11,6 +11,7 @@ async function fill(page: Page) {
   await page.getByLabel(contact.labels.business).fill("Lee's Bakery");
   await page.getByLabel(contact.labels.message).fill("My books are behind.");
 }
+const questionsLink = "Questions";
 const send = (page: Page) => page.getByRole("button", { name: contact.send });
 
 test.beforeEach(async ({ page }) => {
@@ -90,7 +91,7 @@ test("phone menu opens, takes you to a section and closes", async ({ page }) => 
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
   await open.click();
-  await page.getByRole("dialog").getByRole("link", { name: menu[2].label }).click();
+  await page.getByRole("dialog").getByRole("link", { name: questionsLink }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: questions.heading })).toBeInViewport();
 });
@@ -186,7 +187,7 @@ for (const width of [390, 1280]) {
   test(`menu jumps line up under the header at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.locator("footer").getByRole("link", { name: menu[2].label }).click();
+    await page.locator("footer").getByRole("link", { name: questionsLink }).click();
     await expect
       .poll(() => page.evaluate(() => document.querySelector("#questions")!.getBoundingClientRect().top - document.querySelector("header")!.getBoundingClientRect().bottom))
       .toBeLessThanOrEqual(0);
@@ -198,4 +199,11 @@ test("reduced motion shows finished states", async ({ page }) => {
   await page.reload();
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   await expect(page.locator("dd").last().locator("[aria-hidden]")).toHaveText("$4,200");
+});
+
+test("the menu leads to who we are", async ({ page }) => {
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Who we are" }).click();
+  const about = page.getByRole("region", { name: "Who we are" });
+  await expect(about.getByRole("heading")).toBeInViewport();
+  await expect(about).toContainText("a CPA from California with over 25 years of experience");
 });

@@ -21,7 +21,7 @@ Everything needed to build the site: what it's for, how it looks, what it says a
 
 ### How it stays professional
 
-The shops are cheerful, so everything around them is calm: one typeface, generous space, straight alignment and plain wording. The illustration appears only at the top and at the form. There are no cartoon people, emoji, sparkles or bouncing effects.
+The shops are cheerful, so everything around them is calm: one typeface, generous space, straight alignment and plain wording. The illustration appears only at the top, in "Who we are" and at the form. There are no cartoon people, emoji, sparkles or bouncing effects.
 
 ## 2. Confirm before launch
 
@@ -34,7 +34,7 @@ None of these stops the build. Each has a safe default until it's answered.
 | How soon will someone reply? | "We'll reply by email", with no time promised. |
 | What web address will the site use? | A preview address. |
 | Is there a logo? | The name "Alore CS" set in the site's typeface. |
-| Any real facts, such as owner, years, licenses or location? | Left out. Nothing is invented. |
+| Any more real facts, such as the CPA's name and license number? | Left out. Nothing is invented. |
 
 ## 3. Colors
 
@@ -171,9 +171,9 @@ None of these stops the build. Each has a safe default until it's answered.
 ### 6.1 Menu
 
 - **Left:** Alore CS, 28px, weight 700. Returns to the top.
-- **Right:** What we do, How it works, Questions, and a plum **Get in touch** button.
+- **Right:** What we do, Who we are, How it works, Questions, and a plum **Get in touch** button.
 - Stays at the top while scrolling, on a solid sky background.
-- **Under 1000px:** the name, the Get in touch button and a menu icon that opens a side panel with the three links. The panel closes when a link is chosen.
+- **Under 1000px:** the name, the Get in touch button and a menu icon that opens a side panel with the four links. The panel closes when a link is chosen.
 - The first item reached by keyboard is a hidden "Skip to content" link.
 
 ### 6.2 Top section (sky)
@@ -208,6 +208,15 @@ Two equal columns, stacked on phones. No visible section heading; the two servic
 - **Accounting:** We turn those records into reports you can read and use to make decisions.
 
 Tax filing, payroll and other services aren't mentioned, because the firm hasn't said it offers them.
+
+### 6.4a Who we are (plum)
+
+Added at the owner's request after the first build. It sits between "What we do" and "How it works", and has its own menu link.
+
+- **Heading:** Who we are
+- **Lead, in item heading size:** Behind Alore CS is a CPA from California with over 25 years of experience.
+- **Text:** CPA stands for certified public accountant. It's a license a state gives to accountants who pass a national exam and meet its education and experience requirements.
+- **Picture:** an accountant's desk by a window with California hills and palm trees, in the same style and colors as the shops. On the right on desktop, below the text on phones.
 
 ### 6.5 How it works (blossom)
 
@@ -261,7 +270,7 @@ Heading on the left, questions on the right; stacked on phones. Each opens on a 
 ### 6.8 Footer (plum)
 
 - **Left:** Alore CS. Bookkeeping and accounting for small business owners.
-- **Right:** the three menu links and Get in touch.
+- **Right:** the four menu links and Get in touch.
 - **Bottom:** © and the current year, Alore CS.
 - The firm's email, phone and address go here once supplied.
 

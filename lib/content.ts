@@ -11,6 +11,7 @@ export const cta = { label: "Get in touch", href: "#contact" };
 
 export const menu = [
   { label: "What we do", href: "#services" },
+  { label: "Who we are", href: "#who-we-are" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Questions", href: "#questions" },
 ];
@@ -45,6 +46,14 @@ export const services = [
     text: "We turn those records into reports you can read and use to make decisions.",
   },
 ];
+
+export const about = {
+  heading: "Who we are",
+  // From the owner. Confirm the license is active before launch.
+  lead: "Behind Alore CS is a CPA from California with over 25 years of experience.",
+  text: "CPA stands for certified public accountant. It's a license a state gives to accountants who pass a national exam and meet its education and experience requirements.",
+  picture: "An accountant's desk with ledgers, a calculator and a lamp, by a window that looks out on California hills and palm trees",
+};
 
 export const steps = {
   heading: "How it works",

@@ -38,4 +38,5 @@ npm run e2e
 - [ ] Send a real enquiry and check it reaches the inbox.
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the site's address.
 - [ ] Set `NEXT_PUBLIC_LIVE=true` so search engines can list the site.
+- [ ] Confirm the CPA license is active, and add a name and license number if the owner agrees.
 - [ ] Confirm the lines marked † in `lib/content.ts`, which say clients get a monthly report.

@@ -1,3 +1,4 @@
+import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
 import { Header } from "@/components/sections/header";
@@ -21,6 +22,7 @@ export default function Page() {
         <Hero />
         <Report />
         <Services />
+        <About />
         <Steps />
         <Questions />
         <Contact />
