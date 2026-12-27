@@ -17,6 +17,8 @@ export type ShopProps = {
   /** Seconds before the awning rolls down. */
   delay?: number;
   openSign?: boolean;
+  /** Lettering size on the sign, for longer names. */
+  signSize?: number;
 };
 
 const three = (draw: (i: number) => ReactNode) => [0, 1, 2].map((i) => <g key={i}>{draw(i)}</g>);
@@ -65,7 +67,7 @@ const displays: Record<Display, ReactNode> = {
   ),
 };
 
-export function Shop({ name, x, width, height, wall, awning, display, delay = 0, openSign }: ShopProps) {
+export function Shop({ name, x, width, height, wall, awning, display, delay = 0, openSign, signSize = 22 }: ShopProps) {
   const top = GROUND - height;
   const windowTop = top + 168;
   const windowHeight = GROUND - 28 - windowTop;
@@ -78,7 +80,7 @@ export function Shop({ name, x, width, height, wall, awning, display, delay = 0,
       <rect y={top} width={width} height={height} fill={wall} />
       <rect x={-6} y={top - 12} width={width + 12} height={14} fill={PLUM} />
       <rect x={18} y={top + 22} width={width - 36} height={46} rx={4} fill={PLUM} />
-      <text x={width / 2} y={top + 53} textAnchor="middle" fontSize={22} fontWeight={700} fill="#ffffff">
+      <text x={width / 2} y={top + 53} textAnchor="middle" fontSize={signSize} fontWeight={700} fill="#ffffff">
         {name}
       </text>
 

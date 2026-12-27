@@ -11,7 +11,7 @@ const buttonVariants = cva(
         red: "bg-red text-white hover:bg-dark-red aria-disabled:bg-dark-red",
         plum: "bg-plum text-white hover:bg-white hover:text-plum",
       },
-      size: { default: "px-[30px] py-4 text-button", menu: "px-5 py-3 text-label" },
+      size: { default: "px-[30px] py-4 text-button", menu: "py-3 text-label" },
     },
     defaultVariants: { variant: "red", size: "default" },
   },

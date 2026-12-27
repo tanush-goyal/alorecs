@@ -1,4 +1,4 @@
-# Alore CS website plan
+# Alore Consulting Services website plan
 
 Everything needed to build the site: what it's for, how it looks, what it says and how it works. Status: waiting for approval.
 
@@ -6,14 +6,14 @@ Everything needed to build the site: what it's for, how it looks, what it says a
 
 | | |
 |---|---|
-| **What** | A one-page website for Alore CS, a bookkeeping and accounting firm |
+| **What** | A one-page website for Alore Consulting Services, a bookkeeping and accounting firm |
 | **For** | Small business owners |
 | **Its one job** | Get the visitor to send the enquiry form |
 | **Look** | Main Street: an illustrated row of small shops in cheerful colors |
 | **Feel** | Friendly at first glance, careful and professional up close |
 | **Built with** | Next.js, Tailwind CSS, shadcn/ui, Magic UI and Untitled UI icons |
 
-**It's a success if** an owner can tell within a few seconds what Alore CS does, trusts it, and finds the form without hunting.
+**It's a success if** an owner can tell within a few seconds what Alore Consulting Services does, trusts it, and finds the form without hunting.
 
 **It fails if** it looks childish, looks like a template, or claims something that isn't true.
 
@@ -33,7 +33,7 @@ None of these stops the build. Each has a safe default until it's answered.
 | Which email address should receive enquiries? | The form says it isn't connected yet, and never pretends to send. |
 | How soon will someone reply? | "We'll reply by email", with no time promised. |
 | What web address will the site use? | A preview address. |
-| Is there a logo? | The name "Alore CS" set in the site's typeface. |
+| Is there a logo? | Yes, supplied by the owner after the first build. Plum `#55144A` and red `#D81F40`, with white in place of plum on dark backgrounds. The "A" mark on white is the browser icon. |
 | Any more real facts, such as the CPA's name and license number? | Left out. Nothing is invented. |
 
 ## 3. Colors
@@ -170,7 +170,7 @@ None of these stops the build. Each has a safe default until it's answered.
 
 ### 6.1 Menu
 
-- **Left:** Alore CS, 28px, weight 700. Returns to the top.
+- **Left:** the logo, 54px tall on desktop and 40px on phones. Returns to the top.
 - **Right:** What we do, Who we are, How it works, Questions, and a plum **Get in touch** button.
 - Stays at the top while scrolling, on a solid sky background.
 - **Under 1000px:** the name, the Get in touch button and a menu icon that opens a side panel with the four links. The panel closes when a link is chosen.
@@ -179,7 +179,7 @@ None of these stops the build. Each has a safe default until it's answered.
 ### 6.2 Top section (sky)
 
 - **Headline:** Know where your business stands
-- **Text:** Alore CS handles bookkeeping and accounting for small business owners, so your numbers are clear and up to date.
+- **Text:** Alore Consulting Services handles bookkeeping and accounting for small business owners, so your numbers are clear and up to date.
 - **Button:** Get in touch (red, goes to the form)
 - Centered text, with the street of shops across the full width below it.
 - **On phones:** show only the Bakery and the Cafe, so they're large enough to enjoy.
@@ -214,7 +214,7 @@ Tax filing, payroll and other services aren't mentioned, because the firm hasn't
 Added at the owner's request after the first build. It sits between "What we do" and "How it works", and has its own menu link.
 
 - **Heading:** Who we are
-- **Lead, in item heading size:** Behind Alore CS is a CPA from California with over 25 years of experience.
+- **Lead, in item heading size:** Behind Alore Consulting Services is a CPA from California with over 25 years of experience.
 - **Text:** CPA stands for certified public accountant. It's a license a state gives to accountants who pass a national exam and meet its education and experience requirements.
 - **Picture:** an accountant's desk by a window with California hills and palm trees, in the same style and colors as the shops. On the right on desktop, below the text on phones.
 
@@ -245,7 +245,7 @@ Heading on the left, questions on the right; stacked on phones. Each opens on a 
 
 - **Heading:** Tell us about your business
 - **Text:** Send us a few details and we'll reply by email.
-- **Left side:** an "Alore CS" shop drawn in the same style as the others: white wall, red and white awning, and an "Open" sign on the door. It ends the page where it began, with the firm now on the same street as its clients. This is a new idea that wasn't in the mockup.
+- **Left side:** an "Alore Consulting Services" shop drawn in the same style as the others: white wall, red and white awning, and an "Open" sign on the door. It ends the page where it began, with the firm now on the same street as its clients. This is a new idea that wasn't in the mockup.
 - **Right side:** the form, on a white card. **On phones** the form comes right after the text, and the shop goes below it.
 
 | Field | Required | Error message |
@@ -269,9 +269,9 @@ Heading on the left, questions on the right; stacked on phones. Each opens on a 
 
 ### 6.8 Footer (plum)
 
-- **Left:** Alore CS. Bookkeeping and accounting for small business owners.
+- **Left:** the white logo, 240px wide. Bookkeeping and accounting for small business owners.
 - **Right:** the four menu links and Get in touch.
-- **Bottom:** © and the current year, Alore CS.
+- **Bottom:** © and the current year, Alore Consulting Services.
 - The firm's email, phone and address go here once supplied.
 
 ## 7. Movement
@@ -298,7 +298,7 @@ Heading on the left, questions on the right; stacked on phones. Each opens on a 
 | $4,200 count-up | Magic UI Number Ticker | Adjusted so $4,200 is in the page before it runs |
 | Line between steps | Magic UI Animated Beam | Solid plum, runs once |
 | Icons | Untitled UI icons | Plum, 2px lines |
-| Shops, report, layout | Made for Alore CS | From the approved mockup |
+| Shops, report, layout | Made for Alore Consulting Services | From the approved mockup |
 
 All three sources use the MIT license, which allows business use. Everything takes its color, type and corners from sections 3 to 5, so the page reads as one design.
 
@@ -330,12 +330,12 @@ lib/content.ts         every word on the page, in one place
 lib/enquiry.ts         form checks and sending
 ```
 
-Each shop is drawn by one `shop.tsx` that takes a name, colors, height and window display. The Alore CS shop reuses it.
+Each shop is drawn by one `shop.tsx` that takes a name, colors, height and window display. The Alore Consulting Services shop reuses it.
 
 ### Search and sharing
 
-- **Page title:** Alore CS | Bookkeeping and accounting for small businesses
-- **Description:** Alore CS handles bookkeeping and accounting for small business owners, so your numbers are clear and up to date.
+- **Page title:** Alore Consulting Services | Bookkeeping and accounting for small businesses
+- **Description:** Alore Consulting Services handles bookkeeping and accounting for small business owners, so your numbers are clear and up to date.
 - **Sharing image:** the headline above the street, 1200 by 630.
 - **Tab icon:** a red and white awning on plum.
 
@@ -359,9 +359,9 @@ Each shop is drawn by one `shop.tsx` that takes a name, colors, height and windo
 | Look | **Main Street** | Sorted (blue, receipts becoming a report) and Private office (green and pink): both more formal, but they don't show the clients themselves. |
 | Main action | **Enquiry form** | Booking a call: needs someone to keep a calendar up to date. |
 
-**Alore CS chose:** the audience, the one-page structure, the Main Street look, the enquiry form and the use of component libraries.
+**Alore Consulting Services chose:** the audience, the one-page structure, the Main Street look, the enquiry form and the use of component libraries.
 
-**Proposed here, open to change:** everything else, including the wording, the exact measurements, the movement, the Alore CS shop beside the form, and the technical choices.
+**Proposed here, open to change:** everything else, including the wording, the exact measurements, the movement, the Alore Consulting Services shop beside the form, and the technical choices.
 
 ## 12. Reference files
 

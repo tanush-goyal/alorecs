@@ -21,7 +21,17 @@ export function Contact() {
           viewBox={`0 0 332 ${GROUND}`}
           className="mx-auto h-auto w-full max-w-[420px] self-end lg:mx-0"
         >
-          <Shop name={site.name} x={10} width={312} height={330} wall="#ffffff" awning="#e9503f" display="ledgers" openSign />
+          <Shop
+            name={site.name}
+            x={10}
+            width={312}
+            height={330}
+            wall="#ffffff"
+            awning="#e9503f"
+            display="ledgers"
+            openSign
+            signSize={20}
+          />
         </svg>
       </div>
     </section>

@@ -1,10 +1,10 @@
 /** Every word visitors read. Lines marked † assume clients get a monthly report. */
 
 export const site = {
-  name: "Alore CS",
-  title: "Alore CS | Bookkeeping and accounting for small businesses",
+  name: "Alore Consulting Services",
+  title: "Alore Consulting Services | Bookkeeping and accounting for small businesses",
   description:
-    "Alore CS handles bookkeeping and accounting for small business owners, so your numbers are clear and up to date.",
+    "Alore Consulting Services handles bookkeeping and accounting for small business owners, so your numbers are clear and up to date.",
 };
 
 export const cta = { label: "Get in touch", href: "#contact" };
@@ -50,7 +50,7 @@ export const services = [
 export const about = {
   heading: "Who we are",
   // From the owner. Confirm the license is active before launch.
-  lead: "Behind Alore CS is a CPA from California with over 25 years of experience.",
+  lead: "Behind Alore Consulting Services is a CPA from California with over 25 years of experience.",
   text: "CPA stands for certified public accountant. It's a license a state gives to accountants who pass a national exam and meet its education and experience requirements.",
   picture: "An accountant's desk with ledgers, a calculator and a lamp, by a window that looks out on California hills and palm trees",
 };

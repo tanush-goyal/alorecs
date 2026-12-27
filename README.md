@@ -1,6 +1,6 @@
-# Alore CS website
+# Alore Consulting Services website
 
-The one-page site for Alore CS, a bookkeeping and accounting firm for small business owners.
+The one-page site for Alore Consulting Services, a bookkeeping and accounting firm for small business owners.
 
 - **Design:** [docs/superpowers/specs/2026-12-27-alorecs-website-design.md](docs/superpowers/specs/2026-12-27-alorecs-website-design.md)
 - **Change the wording:** edit `lib/content.ts`. Every word on the page is there.

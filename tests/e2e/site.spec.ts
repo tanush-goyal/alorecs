@@ -207,3 +207,10 @@ test("the menu leads to who we are", async ({ page }) => {
   await expect(about.getByRole("heading")).toBeInViewport();
   await expect(about).toContainText("a CPA from California with over 25 years of experience");
 });
+
+test("shows the full firm name everywhere, never the old short one", async ({ page }) => {
+  expect(await page.content()).not.toContain("Alore CS");
+  await expect(page).toHaveTitle(/^Alore Consulting Services/);
+  await expect(page.locator("header").getByRole("link", { name: "Alore Consulting Services" })).toBeVisible();
+  await expect(page.locator("footer").getByRole("img", { name: "Alore Consulting Services" })).toBeVisible();
+});

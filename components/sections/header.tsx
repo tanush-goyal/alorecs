@@ -3,8 +3,9 @@
 import { Menu01 } from "@untitledui/icons";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/ui/logo";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { cta, menu, site } from "@/lib/content";
+import { cta, menu } from "@/lib/content";
 
 export function Header() {
   // After choosing a link, let the page move there instead of returning focus to the menu button.
@@ -13,9 +14,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 bg-sky">
       <div className="wrap @container">
-        <div className="flex items-center justify-between gap-3 py-3 lg:py-4">
-          <a href="#top" className="flex min-h-11 items-center text-[1.75rem] leading-none font-bold">
-            {site.name}
+        <div className="flex items-center justify-between gap-3 min-h-[4.4rem] py-3 lg:min-h-[4.875rem]">
+          <a href="#top" className="flex min-h-11 items-center">
+            <Logo className="h-[40px] w-auto lg:h-[54px]" />
           </a>
           <div className="flex items-center gap-2 lg:gap-7">
             <nav aria-label="Main" className="hidden lg:block">
@@ -33,7 +34,7 @@ export function Header() {
               </ul>
             </nav>
             {/* Makes way for the menu button when text is enlarged on a small screen. */}
-            <Button asChild variant="plum" size="menu" className="@max-[18.5rem]:hidden">
+            <Button asChild variant="plum" size="menu" className="px-4 sm:px-5 @max-[20.75rem]:hidden">
               <a href={cta.href}>{cta.label}</a>
             </Button>
             <Sheet>

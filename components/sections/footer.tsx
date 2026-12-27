@@ -1,3 +1,4 @@
+import { Logo } from "@/components/ui/logo";
 import { Year } from "@/components/ui/year";
 import { cta, footer, menu, site } from "@/lib/content";
 
@@ -7,8 +8,8 @@ export function Footer() {
       <div className="wrap">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-[1.75rem] leading-none font-bold">{site.name}</p>
-            <p className="mt-3">{footer.text}</p>
+            <Logo tone="white" className="h-auto w-[240px]" />
+            <p className="mt-5">{footer.text}</p>
           </div>
           <nav aria-label="Footer">
             <ul className="flex flex-col sm:flex-row sm:gap-7">
