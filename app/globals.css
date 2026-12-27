@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-plum: #3a1637;
+  --color-sky: #bfe6f0;
+  --color-cream: #fff1dc;
+  --color-white: #ffffff;
+  --color-blossom: #f6b9c6;
+  --color-red: #c9342a;
+  --color-yellow: #ffd35c;
+  --color-dark-red: #a82a22;
+  --color-soft-plum: #7a5a76;
+  --color-pale-plum: #ecdce6;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-lg: 1000px;
+
+  --font-sans: "Gabarito Variable", "Trebuchet MS", sans-serif;
+
+  /* Sizes grow smoothly from phone to desktop. */
+  --text-*: initial;
+  --text-headline: clamp(2.5rem, 1.67rem + 3.7vw, 4.625rem);
+  --text-headline--line-height: 1.02;
+  --text-section: clamp(2rem, 1.76rem + 1.09vw, 2.625rem);
+  --text-section--line-height: 1.08;
+  --text-item: clamp(1.625rem, 1.48rem + 0.65vw, 2rem);
+  --text-item--line-height: 1.15;
+  --text-intro: clamp(1.125rem, 1.08rem + 0.22vw, 1.25rem);
+  --text-intro--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-button: clamp(1.0625rem, 1.04rem + 0.11vw, 1.125rem);
+  --text-button--line-height: 1.2;
+  --text-label: 1rem;
+  --text-label--line-height: 1.4;
+  --text-note: 0.875rem;
+  --text-note--line-height: 1.45;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-sky font-sans text-body text-plum;
+  }
+  h1, h2, h3 {
+    @apply font-bold;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-plum);
+    outline-offset: 3px;
+  }
+  .on-plum :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(1240px + 2 * var(--gutter));
+  padding-inline: var(--gutter);
+  --gutter: 1.25rem;
+  @variant sm {
+    --gutter: max(2rem, 5vw);
+  }
+}
+
+@utility band {
+  padding-block: clamp(3.5rem, 2.52rem + 4.35vw, 6rem);
+}
+
+/* The awnings roll down once when the page opens. */
+.awning {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: unroll 0.5s cubic-bezier(0.3, 0.9, 0.4, 1) backwards;
+}
+@keyframes unroll {
+  from {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Answers stay in the page while closed, so they can be found and read without scripts. */
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.2s ease, visibility 0.2s;
+}
+.answer[data-state="open"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.panel[data-state="open"] {
+  animation: slide 0.2s ease-out;
+}
+.shade[data-state="open"] {
+  animation: fade 0.2s ease-out;
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

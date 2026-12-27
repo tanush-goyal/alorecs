@@ -7,13 +7,13 @@
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "npm run build:test && playwright test",
+    "build:test": "NEXT_PUBLIC_BASE_PATH=/alorecs NEXT_PUBLIC_FORM_ENDPOINT=https://forms.example/test next build"
   },
   "dependencies": {
     "@fontsource-variable/gabarito": "^6.0.0",
     "@untitledui/icons": "^0.0.23",
     "class-variance-authority": "^0.7.1",
-    "cn": "^0.5.2",
     "motion": "^15.0.3",
     "next": "^16.5.3",
     "radix-ui": "^1.10.0",
@@ -27,6 +27,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
