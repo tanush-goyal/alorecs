@@ -47,7 +47,7 @@ None of these stops the build. Each has a safe default until it's answered.
 | Cream | #fff1dc | Background of "What we do" |
 | White | #ffffff | Background of "Common questions", report, form card |
 | Blossom | #f6b9c6 | Background of "How it works" |
-| Red | #c9342a | The main button only |
+| Red | #c9342a | The main button, and the thin line above each service |
 | Yellow | #ffd35c | The "Left over" highlight, keyboard focus on plum |
 
 ### Supporting colors
@@ -68,7 +68,7 @@ None of these stops the build. Each has a safe default until it's answered.
 
 ### Rules
 
-- Red means "press this". Never use it for decoration or headings.
+- Red means "press this". The only other place it appears is the thin line above each service. Never use it for headings.
 - **Never put red text on sky.** Its contrast is 3.9 to 1, below the 4.5 needed for easy reading.
 - No gradients, and no dark version. The site looks the same whatever the visitor's device setting.
 
@@ -163,8 +163,6 @@ None of these stops the build. Each has a safe default until it's answered.
 | "Left over" highlight | 10px corners |
 | Line above each service | 2px red |
 | Shadows | none; color bands do the separating |
-
-The red service line is the one exception to the "red means press" rule, carried over from the approved mockup.
 
 ## 6. Each section, with its wording
 
