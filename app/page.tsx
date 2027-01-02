@@ -4,7 +4,6 @@ import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
 import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
-import { Questions } from "@/components/sections/questions";
 import { Report } from "@/components/sections/report";
 import { Services } from "@/components/sections/services";
 import { Steps } from "@/components/sections/steps";
@@ -25,7 +24,6 @@ export default function Page() {
         <Services />
         <About />
         <Steps />
-        <Questions />
         <Closing />
         <Contact />
       </main>

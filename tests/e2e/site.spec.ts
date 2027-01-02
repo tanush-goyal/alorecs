@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { contact, menu, questions } from "../../lib/content";
+import { contact, services, steps } from "../../lib/content";
 
 // The test build uses this address. Every request to it is intercepted.
 const ENDPOINT = "https://forms.example/test";
@@ -11,7 +11,6 @@ async function fill(page: Page) {
   await page.getByLabel(contact.labels.business).fill("Lee's Bakery");
   await page.getByLabel(contact.labels.message).fill("My books are behind.");
 }
-const questionsLink = "Questions";
 const send = (page: Page) => page.getByRole("button", { name: contact.send });
 
 test.beforeEach(async ({ page }) => {
@@ -77,8 +76,6 @@ for (const width of [390, 1280]) {
   test(`has no accessibility problems at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await send(page).click();
-    await page.getByRole("button", { name: questions.items[0].question }).click();
-    await page.waitForTimeout(300);
     expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
   });
 }
@@ -91,19 +88,9 @@ test("phone menu opens, takes you to a section and closes", async ({ page }) => 
   await page.keyboard.press("Escape");
   await expect(open).toBeFocused();
   await open.click();
-  await page.getByRole("dialog").getByRole("link", { name: questionsLink }).click();
+  await page.getByRole("dialog").getByRole("link", { name: steps.heading }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: questions.heading })).toBeInViewport();
-});
-
-test("questions open one at a time by keyboard", async ({ page }) => {
-  const [a, b] = questions.items;
-  await expect(page.getByText(a.answer)).toBeHidden();
-  await page.getByRole("button", { name: a.question }).press("Enter");
-  await expect(page.getByText(a.answer)).toBeVisible();
-  await page.getByRole("button", { name: b.question }).press("Space");
-  await expect(page.getByText(b.answer)).toBeVisible();
-  await expect(page.getByText(a.answer)).toBeHidden();
+  await expect(page.getByRole("heading", { name: steps.heading })).toBeInViewport();
 });
 
 test("keyboard users can skip the menu", async ({ page }) => {
@@ -119,7 +106,7 @@ test("everything is readable without scripts", async ({ browser, baseURL }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto(baseURL!);
   await expect(page.locator("dd").last()).toContainText("$4,200");
-  for (const item of questions.items) await expect(page.getByText(item.answer)).toBeVisible();
+  for (const item of services.groups.flatMap((g) => g.items)) await expect(page.getByText(item, { exact: true })).toBeVisible();
 });
 
 test("the count-up finishes on $4,200", async ({ page }) => {
@@ -187,9 +174,9 @@ for (const width of [390, 1280]) {
   test(`menu jumps line up under the header at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.locator("footer").getByRole("link", { name: questionsLink }).click();
+    await page.locator("footer").getByRole("link", { name: steps.heading }).click();
     await expect
-      .poll(() => page.evaluate(() => document.querySelector("#questions")!.getBoundingClientRect().top - document.querySelector("header")!.getBoundingClientRect().bottom))
+      .poll(() => page.evaluate(() => document.querySelector("#how-it-works")!.getBoundingClientRect().top - document.querySelector("header")!.getBoundingClientRect().bottom))
       .toBeLessThanOrEqual(0);
   });
 }
@@ -233,4 +220,14 @@ test("the closing section leads to the form", async ({ page }) => {
   const closing = page.getByRole("region", { name: "Your Business. Organized. Financially Clear." });
   await closing.getByRole("link", { name: "Get in touch" }).click();
   await expect(page.getByRole("heading", { name: contact.heading, exact: true })).toBeInViewport();
+});
+
+test("has no questions section or links to one", async ({ page }) => {
+  await expect(page.getByText(/common questions/i)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Questions" })).toHaveCount(0);
+  // Every link within the page leads somewhere.
+  const broken = await page.locator('a[href^="#"]').evaluateAll((links) =>
+    links.map((a) => a.getAttribute("href")!).filter((href) => !document.querySelector(href)),
+  );
+  expect(broken).toEqual([]);
 });

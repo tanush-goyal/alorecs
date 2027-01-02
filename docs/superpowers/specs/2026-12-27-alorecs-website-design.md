@@ -45,7 +45,7 @@ None of these stops the build. Each has a safe default until it's answered.
 | Plum | #3a1637 | All main text, the dark section, footer, menu button |
 | Sky | #bfe6f0 | Background of the top section and the form section |
 | Cream | #fff1dc | Background of "What we do" |
-| White | #ffffff | Background of "Common questions", report, form card |
+| White | #ffffff | Report and form cards |
 | Blossom | #f6b9c6 | Background of "How it works" |
 | Red | #c9342a | The main button, and the thin line above each service |
 | Yellow | #ffd35c | The "Left over" highlight, keyboard focus on plum |
@@ -56,7 +56,7 @@ None of these stops the build. Each has a safe default until it's answered.
 |---|---|---|
 | Dark red | #a82a22 | Main button on hover, form error messages |
 | Soft plum | #7a5a76 | Helper text and field borders, on white or cream only |
-| Pale plum | #ecdce6 | Thin lines inside the report and questions |
+| Pale plum | #ecdce6 | Thin lines inside the report |
 
 ### Illustration only
 
@@ -112,7 +112,7 @@ None of these stops the build. Each has a safe default until it's answered.
 
 ```
 +--------------------------------------------------+
-| Alore CS     What we do  How it works  Questions |  SKY
+| Alore CS     What we do  How it works             |  SKY
 |                                   [Get in touch] |
 |                                                  |
 |              Know where your                     |
@@ -123,13 +123,15 @@ None of these stops the build. Each has a safe default until it's answered.
 |  You run the shop.          +----------------+   |  PLUM
 |  We keep the books.         | Sample report  |   |
 +--------------------------------------------------+
-|  Bookkeeping                Accounting           |  CREAM
+|  Introduction and four service lists             |  CREAM
++--------------------------------------------------+
+|  Who we are                 Office drawing       |  PLUM
 +--------------------------------------------------+
 |  How it works                                    |  BLOSSOM
 |  1 Tell us -------- 2 We set up ----- 3 See it   |
 +--------------------------------------------------+
-|  Common questions           Question 1        +  |  WHITE
-|                             Question 2        +  |
+|  Your Business.             Closing text         |  YELLOW
+|  Organized.                 [Get in touch]       |
 +--------------------------------------------------+
 |  Tell us about your         +----------------+   |  SKY
 |  business                   | Enquiry form   |   |
@@ -170,9 +172,9 @@ None of these stops the build. Each has a safe default until it's answered.
 ### 6.1 Menu
 
 - **Left:** the logo, 54px tall on desktop and 40px on phones. Returns to the top.
-- **Right:** What we do, Who we are, How it works, Questions, and a plum **Get in touch** button.
+- **Right:** What we do, Who we are, How it works, and a plum **Get in touch** button.
 - Stays at the top while scrolling, on a solid sky background.
-- **Under 1000px:** the name, the Get in touch button and a menu icon that opens a side panel with the four links. The panel closes when a link is chosen.
+- **Under 1000px:** the name, the Get in touch button and a menu icon that opens a side panel with the three links. The panel closes when a link is chosen.
 - The first item reached by keyboard is a hidden "Skip to content" link.
 
 ### 6.2 Top section (sky)
@@ -229,20 +231,9 @@ Added at the owner's request after the first build. It sits between "What we do"
 
 Each step has a white 72px circle with a plum line icon: a message, a folder and a chart. On desktop a plum line joins the circles; on phones the steps stack and the line runs down the left.
 
-### 6.6 Common questions (white)
+### 6.6 Closing (yellow)
 
-Heading on the left, questions on the right; stacked on phones. Each opens on a press, one at a time.
-
-- **Heading:** Common questions
-
-1. **What's the difference between bookkeeping and accounting?** Bookkeeping is recording what your business earns and spends. Accounting is using those records to show how the business is doing. You can ask us about either or both.
-2. **What if my books are behind?** Tell us roughly how far behind they are. The first step is working out what's there and what's missing.
-3. **What do I need to get started?** Only the form. Please don't send any documents yet. We'll tell you what's needed and how to share it.
-4. **How much does it cost?** It depends on the size of your business and the state of your records. Tell us a little about both and we can talk about price before you commit to anything.
-
-### 6.6a Closing (yellow)
-
-The owner's wording, between the questions and the form, with a red "Get in touch" button.
+The owner's wording, between "How it works" and the form, with a red "Get in touch" button.
 
 ### 6.7 Enquiry form (sky)
 
@@ -273,7 +264,7 @@ The owner's wording, between the questions and the form, with a red "Get in touc
 ### 6.8 Footer (plum)
 
 - **Left:** the white logo, 240px wide. Bookkeeping and accounting for small business owners.
-- **Right:** the four menu links and Get in touch.
+- **Right:** the three menu links and Get in touch.
 - **Bottom:** © and the current year, Alore Consulting Services.
 - The firm's email, phone and address go here once supplied.
 
@@ -284,7 +275,7 @@ The owner's wording, between the questions and the form, with a red "Get in touc
 | Top section, once on load | The four awnings roll down, left to right | 0.5 seconds each, starting 0.12 seconds apart |
 | Report, once when first seen | The $4,200 counts up | 1 second |
 | How it works, once when first seen | The line draws from step 1 to step 3 | 1.2 seconds |
-| Buttons, links, questions, side menu | Quick response to the visitor | 0.2 seconds |
+| Buttons, links, side menu | Quick response to the visitor | 0.2 seconds |
 
 - Nothing loops, and nothing else fades or slides in.
 - Visitors who ask their device for less motion see everything in its finished state.
@@ -296,7 +287,6 @@ The owner's wording, between the questions and the form, with a red "Get in touc
 |---|---|---|
 | Buttons | shadcn/ui Button | Fully rounded, site colors |
 | Phone menu | shadcn/ui Sheet | Sky background, plum text |
-| Questions | shadcn/ui Accordion | Larger text, pale plum lines, plus and minus icons |
 | Form | shadcn/ui Field, Label, Input, Textarea | Rounded fields, site error color |
 | $4,200 count-up | Magic UI Number Ticker | Adjusted so $4,200 is in the page before it runs |
 | Line between steps | Magic UI Animated Beam | Solid plum, runs once |
@@ -326,7 +316,7 @@ app/layout.tsx         page title, description, font
 app/page.tsx           puts the sections in order
 app/globals.css        all color, type and spacing tokens
 components/sections/   header, hero, report, services, steps,
-                       questions, contact, footer
+                       closing, contact, footer
 components/street/     shop.tsx and street.tsx (the drawings)
 components/ui/         components from the libraries
 lib/content.ts         every word on the page, in one place
@@ -346,7 +336,7 @@ Each shop is drawn by one `shop.tsx` that takes a name, colors, height and windo
 
 - [ ] It matches the mockup at 1280px, and works at 360, 390, 768 and 1440px with no sideways scrolling.
 - [ ] All wording matches section 6.
-- [ ] Every link, question, menu and form result in section 6 works by mouse, touch and keyboard.
+- [ ] Every link, menu and form result in section 6 works by mouse, touch and keyboard.
 - [ ] A clear focus ring shows on every control: plum on light backgrounds, yellow on plum.
 - [ ] Buttons, menu links and fields are at least 44px tall.
 - [ ] Automated accessibility checks (axe) find no problems.

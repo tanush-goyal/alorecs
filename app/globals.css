@@ -101,18 +101,6 @@
   }
 }
 
-/* Answers stay in the page while closed, so they can be found and read without scripts. */
-.answer {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 0.2s ease, visibility 0.2s;
-}
-.answer[data-state="open"] {
-  grid-template-rows: 1fr;
-  visibility: visible;
-}
-
 .panel[data-state="open"] {
   animation: slide 0.2s ease-out;
 }

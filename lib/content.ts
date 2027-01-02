@@ -13,7 +13,6 @@ export const menu = [
   { label: "What we do", href: "#services" },
   { label: "Who we are", href: "#who-we-are" },
   { label: "How it works", href: "#how-it-works" },
-  { label: "Questions", href: "#questions" },
 ];
 
 export const hero = {
@@ -116,32 +115,6 @@ export const steps = {
     {
       title: "See where you stand",
           text: "You get a clear report each month, in plain words.",
-    },
-  ],
-};
-
-export const questions = {
-  heading: "Common questions",
-  items: [
-    {
-      question: "What's the difference between bookkeeping and accounting?",
-      answer:
-        "Bookkeeping is recording what your business earns and spends. Accounting is using those records to show how the business is doing. You can ask us about either or both.",
-    },
-    {
-      question: "What if my books are behind?",
-      answer:
-        "Tell us roughly how far behind they are. The first step is working out what's there and what's missing.",
-    },
-    {
-      question: "What do I need to get started?",
-      answer:
-        "Only the form. Please don't send any documents yet. We'll tell you what's needed and how to share it.",
-    },
-    {
-      question: "How much does it cost?",
-      answer:
-        "It depends on the size of your business and the state of your records. Tell us a little about both and we can talk about price before you commit to anything.",
     },
   ],
 };

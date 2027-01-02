@@ -19,9 +19,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <noscript>
-          <style>{".answer{grid-template-rows:1fr!important;visibility:visible!important}"}</style>
-        </noscript>
         {children}
       </body>
     </html>
