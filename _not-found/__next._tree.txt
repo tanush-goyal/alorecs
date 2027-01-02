@@ -1,4 +1,4 @@
-:HL["/alorecs/_next/static/chunks/3v4k7538h2r3i.css","style"]
+:HL["/alorecs/_next/static/chunks/0b2j54kc1fi6a.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"-_J5ej5MNp9z59Cmupg75","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"sq3R3PqqoNrX2qN2beTjx","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
