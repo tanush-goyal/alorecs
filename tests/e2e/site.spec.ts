@@ -231,3 +231,11 @@ test("has no questions section or links to one", async ({ page }) => {
   );
   expect(broken).toEqual([]);
 });
+
+test("introduces Anupa Goyal by name and photo", async ({ page }) => {
+  const about = page.getByRole("region", { name: "Who we are" });
+  await expect(about).toContainText("Anupa Goyal, a CPA from California with over 25 years of experience");
+  const photo = about.getByRole("img", { name: /^Anupa Goyal/ });
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+});

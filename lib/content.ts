@@ -96,9 +96,10 @@ export const closing = {
 export const about = {
   heading: "Who we are",
   // From the owner. Confirm the license is active before launch.
-  lead: "Behind Alore Consulting Services is a CPA from California with over 25 years of experience.",
+  lead: "Behind Alore Consulting Services is Anupa Goyal, a CPA from California with over 25 years of experience.",
   text: "CPA stands for certified public accountant. It's a license a state gives to accountants who pass a national exam and meet its education and experience requirements.",
-  picture: "An accountant's desk with ledgers, a calculator and a lamp, by a window that looks out on California hills and palm trees",
+  name: "Anupa Goyal, CPA",
+  photo: "Anupa Goyal, smiling, in front of a garden in full bloom",
 };
 
 export const steps = {

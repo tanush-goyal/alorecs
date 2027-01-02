@@ -21,7 +21,7 @@ Everything needed to build the site: what it's for, how it looks, what it says a
 
 ### How it stays professional
 
-The shops are cheerful, so everything around them is calm: one typeface, generous space, straight alignment and plain wording. The illustration appears only at the top, in "Who we are" and at the form. There are no cartoon people, emoji, sparkles or bouncing effects.
+The shops are cheerful, so everything around them is calm: one typeface, generous space, straight alignment and plain wording. The illustration appears only at the top and at the form. There are no cartoon people, emoji, sparkles or bouncing effects.
 
 ## 2. Confirm before launch
 
@@ -34,7 +34,7 @@ None of these stops the build. Each has a safe default until it's answered.
 | How soon will someone reply? | "We'll reply by email", with no time promised. |
 | What web address will the site use? | A preview address. |
 | Is there a logo? | Yes, supplied by the owner after the first build. Plum `#55144A` and red `#D81F40`, with white in place of plum on dark backgrounds. The "A" mark on white is the browser icon. |
-| Any more real facts, such as the CPA's name and license number? | Left out. Nothing is invented. |
+| Any more real facts, such as the CPA's license number? | Left out. Nothing is invented. |
 
 ## 3. Colors
 
@@ -125,7 +125,7 @@ None of these stops the build. Each has a safe default until it's answered.
 +--------------------------------------------------+
 |  Introduction and four service lists             |  CREAM
 +--------------------------------------------------+
-|  Who we are                 Office drawing       |  PLUM
+|  Who we are                 Photo                |  PLUM
 +--------------------------------------------------+
 |  How it works                                    |  BLOSSOM
 |  1 Tell us -------- 2 We set up ----- 3 See it   |
@@ -215,9 +215,9 @@ Tax filing, payroll and other services aren't mentioned, because the firm hasn't
 Added at the owner's request after the first build. It sits between "What we do" and "How it works", and has its own menu link.
 
 - **Heading:** Who we are
-- **Lead, in item heading size:** Behind Alore Consulting Services is a CPA from California with over 25 years of experience.
+- **Lead, in item heading size:** Behind Alore Consulting Services is Anupa Goyal, a CPA from California with over 25 years of experience.
 - **Text:** CPA stands for certified public accountant. It's a license a state gives to accountants who pass a national exam and meet its education and experience requirements.
-- **Picture:** an accountant's desk by a window with California hills and palm trees, in the same style and colors as the shops. On the right on desktop, below the text on phones.
+- **Photo:** Anupa Goyal, cropped to head and shoulders, with rounded corners and the caption "Anupa Goyal, CPA". On the right on desktop, below the text on phones.
 
 ### 6.5 How it works (blossom)
 
