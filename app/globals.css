@@ -52,6 +52,8 @@
   }
   body {
     @apply bg-sky font-sans text-body text-plum;
+    /* Long words break rather than run off a phone with enlarged text. */
+    overflow-wrap: break-word;
   }
   h1, h2, h3 {
     @apply font-bold;

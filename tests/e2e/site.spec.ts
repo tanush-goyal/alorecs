@@ -214,3 +214,23 @@ test("shows the full firm name everywhere, never the old short one", async ({ pa
   await expect(page.locator("header").getByRole("link", { name: "Alore Consulting Services" })).toBeVisible();
   await expect(page.locator("footer").getByRole("img", { name: "Alore Consulting Services" })).toBeVisible();
 });
+
+test("lists every service the firm offers", async ({ page }) => {
+  const section = page.getByRole("region", { name: "Reliable Accounting & Bookkeeping Solutions for Your Business" });
+  await expect(section).toContainText("Focus on growing your business while we take care of your accounting and bookkeeping needs.");
+  const counts = {
+    "Accounting Setup & System Implementation": 4,
+    "Ongoing Bookkeeping": 5,
+    "Financial Reporting & Analysis": 5,
+    "Bookkeeping Cleanup & Maintenance": 4,
+  };
+  for (const [name, count] of Object.entries(counts)) {
+    await expect(section.getByRole("list", { name }).getByRole("listitem")).toHaveCount(count);
+  }
+});
+
+test("the closing section leads to the form", async ({ page }) => {
+  const closing = page.getByRole("region", { name: "Your Business. Organized. Financially Clear." });
+  await closing.getByRole("link", { name: "Get in touch" }).click();
+  await expect(page.getByRole("heading", { name: contact.heading, exact: true })).toBeInViewport();
+});

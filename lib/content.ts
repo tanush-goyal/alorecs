@@ -1,4 +1,4 @@
-/** Every word visitors read. Lines marked † assume clients get a monthly report. */
+/** Every word visitors read. */
 
 export const site = {
   name: "Alore Consulting Services",
@@ -23,7 +23,6 @@ export const hero = {
 
 export const report = {
   heading: ["You run the shop.", "We keep the books."],
-  // †
   text: "Each month you get a plain report showing what came in, what went out and what was left over.",
   title: "Your month, in one page",
   rows: [
@@ -36,16 +35,64 @@ export const report = {
   note: "Sample report with made-up figures",
 };
 
-export const services = [
-  {
-    title: "Bookkeeping",
-    text: "We record and organize what comes in and what goes out, so nothing piles up.",
-  },
-  {
-    title: "Accounting",
-    text: "We turn those records into reports you can read and use to make decisions.",
-  },
-];
+// The services and closing wording is the owner's own.
+export const services = {
+  heading: "Reliable Accounting & Bookkeeping Solutions for Your Business",
+  lead: "Focus on growing your business while we take care of your accounting and bookkeeping needs.",
+  text: [
+    "We provide comprehensive accounting and bookkeeping services designed to help small businesses maintain accurate financial records, streamline financial processes, and gain better visibility into their financial performance.",
+    "From setting up your accounting systems to managing day-to-day bookkeeping, we deliver organized, dependable solutions tailored to your business needs. Our goal is to simplify your financial operations, improve efficiency, and provide the financial clarity you need to make informed business decisions.",
+  ],
+  listHeading: "Our Services",
+  groups: [
+    {
+      title: "Accounting Setup & System Implementation",
+      items: [
+        "Accounting software setup and configuration",
+        "Chart of accounts development",
+        "Initial bookkeeping setup and organization",
+        "Financial workflow and process implementation",
+      ],
+    },
+    {
+      title: "Ongoing Bookkeeping",
+      items: [
+        "Monthly transaction recording and categorization",
+        "Bank and credit card reconciliations",
+        "Accounts payable and receivable tracking",
+        "Expense monitoring and record maintenance",
+        "Monthly financial statement preparation",
+      ],
+    },
+    {
+      title: "Financial Reporting & Analysis",
+      items: [
+        "Profit and loss statements",
+        "Balance sheets and cash flow reporting",
+        "Monthly financial reviews",
+        "Financial data organization and analysis",
+        "Business performance insights",
+      ],
+    },
+    {
+      title: "Bookkeeping Cleanup & Maintenance",
+      items: [
+        "Catch-up bookkeeping",
+        "Historical transaction reconciliation",
+        "Financial record cleanup and organization",
+        "Ongoing account maintenance",
+      ],
+    },
+  ],
+};
+
+export const closing = {
+  heading: "Your Business. Organized. Financially Clear.",
+  text: [
+    "Whether you’re launching a new business, looking to streamline existing accounting processes, or need ongoing bookkeeping support, we provide practical and scalable solutions to support your business at every stage.",
+    "Let us help you maintain accurate financial records, improve operational efficiency, and spend more time focusing on what matters most — growing your business.",
+  ],
+};
 
 export const about = {
   heading: "Who we are",
@@ -68,8 +115,7 @@ export const steps = {
     },
     {
       title: "See where you stand",
-      // †
-      text: "You get a clear report each month, in plain words.",
+          text: "You get a clear report each month, in plain words.",
     },
   ],
 };

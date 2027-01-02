@@ -29,7 +29,7 @@ None of these stops the build. Each has a safe default until it's answered.
 
 | Question | Used until then |
 |---|---|
-| Do clients get a report **every month**? | The wording assumes yes. If not, change the lines marked † in section 6. |
+| Do clients get a report **every month**? | Yes. The owner's service list includes monthly financial statements and monthly reviews. |
 | Which email address should receive enquiries? | The form says it isn't connected yet, and never pretends to send. |
 | How soon will someone reply? | "We'll reply by email", with no time promised. |
 | What web address will the site use? | A preview address. |
@@ -166,7 +166,6 @@ None of these stops the build. Each has a safe default until it's answered.
 
 ## 6. Each section, with its wording
 
-† assumes clients get a monthly report.
 
 ### 6.1 Menu
 
@@ -187,7 +186,7 @@ None of these stops the build. Each has a safe default until it's answered.
 ### 6.3 What you get (plum)
 
 - **Heading:** You run the shop. We keep the books.
-- **Text:** Each month you get a plain report showing what came in, what went out and what was left over. †
+- **Text:** Each month you get a plain report showing what came in, what went out and what was left over.
 - **Right side:** the sample report.
 
 | Your month, in one page | |
@@ -202,10 +201,10 @@ None of these stops the build. Each has a safe default until it's answered.
 
 ### 6.4 What we do (cream)
 
-Two equal columns, stacked on phones. No visible section heading; the two services are the headings, and the section is named "What we do" for screen readers.
+Uses the owner's own wording, word for word, from `lib/content.ts`. It replaced two one-line descriptions.
 
-- **Bookkeeping:** We record and organize what comes in and what goes out, so nothing piles up.
-- **Accounting:** We turn those records into reports you can read and use to make decisions.
+- **Introduction:** heading and lead on the left, two paragraphs on the right; stacked on phones.
+- **Our Services:** four groups in two columns, one column on phones. Each has a red line above it, a heading and a list with red tick marks.
 
 Tax filing, payroll and other services aren't mentioned, because the firm hasn't said it offers them.
 
@@ -226,7 +225,7 @@ Added at the owner's request after the first build. It sits between "What we do"
 |---|---|---|
 | 1 | Tell us about your business | Send the form with what you do and what you need help with. |
 | 2 | We get your books in order | We agree what's needed, then collect and organize your records. |
-| 3 | See where you stand | You get a clear report each month, in plain words. † |
+| 3 | See where you stand | You get a clear report each month, in plain words. |
 
 Each step has a white 72px circle with a plum line icon: a message, a folder and a chart. On desktop a plum line joins the circles; on phones the steps stack and the line runs down the left.
 
@@ -240,6 +239,10 @@ Heading on the left, questions on the right; stacked on phones. Each opens on a 
 2. **What if my books are behind?** Tell us roughly how far behind they are. The first step is working out what's there and what's missing.
 3. **What do I need to get started?** Only the form. Please don't send any documents yet. We'll tell you what's needed and how to share it.
 4. **How much does it cost?** It depends on the size of your business and the state of your records. Tell us a little about both and we can talk about price before you commit to anything.
+
+### 6.6a Closing (yellow)
+
+The owner's wording, between the questions and the form, with a red "Get in touch" button.
 
 ### 6.7 Enquiry form (sky)
 

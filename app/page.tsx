@@ -1,4 +1,5 @@
 import { About } from "@/components/sections/about";
+import { Closing } from "@/components/sections/closing";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
 import { Header } from "@/components/sections/header";
@@ -25,6 +26,7 @@ export default function Page() {
         <About />
         <Steps />
         <Questions />
+        <Closing />
         <Contact />
       </main>
       <Footer />
